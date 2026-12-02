@@ -1,0 +1,4 @@
+import type { AsciiFrame, RenderSettings } from '../types';
+export const frameToText = (frame: AsciiFrame) => frame.rows.map(row => row.map(c => c.char).join('')).join('\n');
+export function frameToHtml(frame: AsciiFrame, settings: RenderSettings) { const escape = (s:string) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); return `<!doctype html><meta charset="utf-8"><pre style="margin:0;background:${settings.transparent?'transparent':settings.background};color:${settings.foreground};font-family:monospace;line-height:1">${frame.rows.map(row=>row.map(c=>`<span style="color:${c.color}">${escape(c.char)}</span>`).join('')).join('\n')}</pre>`; }
+export function download(content: BlobPart, name: string, type: string) { const url=URL.createObjectURL(new Blob([content],{type})); const a=document.createElement('a'); a.href=url;a.download=name;a.click(); setTimeout(()=>URL.revokeObjectURL(url),100); }
